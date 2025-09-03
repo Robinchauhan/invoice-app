@@ -1,0 +1,119 @@
+ <!-- Loading Spinner -->
+    @if (isLoading()) {
+      <div class="loading-container">
+        <mat-spinner></mat-spinner>
+      </div>
+    }
+
+    <!-- Invoice Details -->
+    @if (!isLoading() && invoice()) {
+      <div class="container">
+        <mat-card class="invoice-card">
+          <mat-card-header>
+            <div class="header-content">
+              <div>
+                <mat-card-title>{{ invoice()?.invoiceNumber }}</mat-card-title>
+                <mat-card-subtitle>{{ formatDate(invoice()?.invoiceDate) }}</mat-card-subtitle>
+              </div>
+              <div class="header-actions">
+                <button mat-icon-button (click)="printInvoice()" matTooltip="Print Invoice">
+                  <mat-icon>print</mat-icon>
+                </button>
+                <button mat-raised-button (click)="goBack()">
+                  <mat-icon>arrow_back</mat-icon>
+                  Back to List
+                </button>
+              </div>
+            </div>
+          </mat-card-header>
+
+          <mat-card-content class="invoice-content">
+            <!-- From and To Section -->
+            <div class="parties-section">
+              <div class="party-details">
+                <h3>From</h3>
+                <div class="party-info">
+                  <strong>{{ invoice()?.fromName }}</strong>
+                  <p class="address">{{ invoice()?.fromAddress }}</p>
+                </div>
+              </div>
+
+              <div class="party-details">
+                <h3>To</h3>
+                <div class="party-info">
+                  <strong>{{ invoice()?.toName }}</strong>
+                  <p class="address">{{ invoice()?.toAddress }}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Items Section -->
+            <div class="items-section">
+              <h3>Items</h3>
+              <div class="table-container">
+                <table mat-table [dataSource]="invoice()!.items" class="items-table">
+                  <!-- Item Name Column -->
+                  <ng-container matColumnDef="itemName">
+                    <th mat-header-cell *matHeaderCellDef>Item Name</th>
+                    <td mat-cell *matCellDef="let item">{{ item.itemName }}</td>
+                  </ng-container>
+
+                  <!-- Quantity Column -->
+                  <ng-container matColumnDef="quantity">
+                    <th mat-header-cell *matHeaderCellDef class="text-center">Quantity</th>
+                    <td mat-cell *matCellDef="let item" class="text-center">
+                      {{ item.quantity }}
+                    </td>
+                  </ng-container>
+
+                  <!-- Rate Column -->
+                  <ng-container matColumnDef="rate">
+                    <th mat-header-cell *matHeaderCellDef class="text-right">Rate</th>
+                    <td mat-cell *matCellDef="let item" class="text-right">
+                      \${{ item.rate | number:'1.2-2' }}
+                    </td>
+                  </ng-container>
+
+                  <!-- Total Column -->
+                  <ng-container matColumnDef="total">
+                    <th mat-header-cell *matHeaderCellDef class="text-right">Total</th>
+                    <td mat-cell *matCellDef="let item" class="text-right">
+                      ${{ item.total | number:'1.2-2' }}
+                    </td>
+                  </ng-container>
+
+                  <tr mat-header-row *matHeaderRowDef="itemColumns"></tr>
+                  <tr mat-row *matRowDef="let row; columns: itemColumns;"></tr>
+                </table>
+              </div>
+
+              <!-- Grand Total -->
+              <div class="grand-total-section">
+                <div class="grand-total">
+                  <span class="label">Grand Total:</span>
+                  <span class="amount">${{ invoice()?.totalAmount | number:'1.2-2' }}</span>
+                </div>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    }
+
+    <!-- Error State -->
+    @if (!isLoading() && !invoice()) {
+      <div class="container">
+        <mat-card class="error-card">
+          <mat-card-content>
+            <div class="error-content">
+              <mat-icon>error</mat-icon>
+              <h3>Invoice not found</h3>
+              <p>The requested invoice could not be found.</p>
+              <button mat-raised-button color="primary" (click)="goBack()">
+                Back to Invoices
+              </button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    }

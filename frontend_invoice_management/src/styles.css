@@ -1,0 +1,284 @@
+
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body { 
+  height: 100%; 
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+body { 
+  margin: 0; 
+  background-color: #fafafa;
+}
+
+/* Utility Classes */
+.full-width {
+  width: 100% !important;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.text-right {
+  text-align: right !important;
+}
+
+.text-left {
+  text-align: left !important;
+}
+
+.margin-bottom-sm {
+  margin-bottom: 8px !important;
+}
+
+.margin-bottom-md {
+  margin-bottom: 16px !important;
+}
+
+.margin-bottom-lg {
+  margin-bottom: 24px !important;
+}
+
+.padding-sm {
+  padding: 8px !important;
+}
+
+.padding-md {
+  padding: 16px !important;
+}
+
+.padding-lg {
+  padding: 24px !important;
+}
+
+/* Loading Animation */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Material Design Customizations */
+.mat-mdc-card {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+  border-radius: 8px !important;
+}
+
+.mat-mdc-card-header {
+  padding: 24px 24px 16px 24px !important;
+}
+
+.mat-mdc-card-content {
+  padding: 0 24px 24px 24px !important;
+}
+
+.mat-mdc-form-field {
+  margin-bottom: 16px;
+}
+
+.mat-mdc-table {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.mat-mdc-header-row {
+  background-color: #f5f5f5;
+}
+
+.mat-mdc-row:hover {
+  background-color: #fafafa;
+  cursor: pointer;
+}
+
+.mat-mdc-button {
+  border-radius: 6px !important;
+}
+
+.mat-mdc-raised-button {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
+}
+
+/* Print Styles */
+@media print {
+  .no-print, .no-print * {
+    display: none !important;
+  }
+  
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .mat-mdc-card {
+    box-shadow: none !important;
+    border: 1px solid #ddd;
+  }
+  
+  .main-content {
+    padding: 0 !important;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .container {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mat-mdc-card-header {
+    padding: 16px 16px 12px 16px !important;
+  }
+  
+  .mat-mdc-card-content {
+    padding: 0 16px 16px 16px !important;
+  }
+  
+  .mat-mdc-form-field {
+    margin-bottom: 12px;
+  }
+  
+  .mat-mdc-table {
+    font-size: 14px;
+  }
+  
+  .mat-mdc-header-cell,
+  .mat-mdc-cell {
+    padding: 8px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .mat-mdc-card-header {
+    padding: 12px 12px 8px 12px !important;
+  }
+  
+  .mat-mdc-card-content {
+    padding: 0 12px 12px 12px !important;
+  }
+  
+  .mat-mdc-button {
+    min-width: 64px !important;
+  }
+  
+  .mat-mdc-table {
+    font-size: 12px;
+  }
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Error States */
+.error-message {
+  color: #f44336;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.success-message {
+  color: #4caf50;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Custom Focus Styles */
+.mat-mdc-form-field.mat-focused .mat-mdc-form-field-focus-overlay {
+  background-color: rgba(63, 81, 181, 0.12) !important;
+}
+
+/* Loading Spinner Custom Colors */
+.mat-mdc-progress-spinner circle {
+  stroke: #3f51b5 !important;
+}
+
+/* Snackbar Positioning */
+.mat-mdc-snack-bar-container {
+  border-radius: 8px !important;
+}
+
+/* Table Improvements */
+.mat-mdc-table .mat-mdc-header-cell {
+  font-weight: 600 !important;
+  color: #424242 !important;
+}
+
+.mat-mdc-table .mat-mdc-cell {
+  border-bottom-color: #e0e0e0 !important;
+}
+
+/* Button Spacing */
+.mat-mdc-button + .mat-mdc-button,
+.mat-mdc-raised-button + .mat-mdc-raised-button {
+  margin-left: 8px;
+}
+
+/* Card Title Improvements */
+.mat-mdc-card-title {
+  font-size: 24px !important;
+  font-weight: 500 !important;
+  color: #212121 !important;
+}
+
+.mat-mdc-card-subtitle {
+  color: #757575 !important;
+  font-size: 14px !important;
+}

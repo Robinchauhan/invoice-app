@@ -1,0 +1,117 @@
+ <div class="container">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Invoice Management</mat-card-title>
+          <div class="header-actions">
+            <button mat-raised-button color="primary" (click)="createNewInvoice()">
+              <mat-icon>add</mat-icon>
+              Create Invoice
+            </button>
+          </div>
+        </mat-card-header>
+
+        <mat-card-content>
+          <!-- Search Section -->
+          <div class="search-section">
+            <mat-form-field appearance="outline" class="search-field">
+              <mat-label>Search invoices</mat-label>
+              <input matInput 
+                     [(ngModel)]="searchTerm" 
+                     (input)="onSearchChange($any($event.target).value)"
+                     placeholder="Search by invoice number, from name, or to name">
+              <mat-icon matSuffix>search</mat-icon>
+            </mat-form-field>
+            @if (searchTerm) {
+              <button mat-icon-button (click)="clearSearch()" matTooltip="Clear search">
+                <mat-icon>clear</mat-icon>
+              </button>
+            }
+          </div>
+
+          <!-- Loading Spinner -->
+          @if (isLoading()) {
+            <div class="loading-container">
+              <mat-spinner></mat-spinner>
+            </div>
+          }
+
+          <!-- Data Table -->
+          @if (!isLoading()) {
+            <div class="table-container">
+              <table mat-table [dataSource]="dataSource" matSort class="invoice-table">
+                <!-- Invoice Number Column -->
+                <ng-container matColumnDef="invoiceNumber">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Invoice Number</th>
+                  <td mat-cell *matCellDef="let invoice">{{ invoice.invoiceNumber }}</td>
+                </ng-container>
+
+                <!-- Invoice Date Column -->
+                <ng-container matColumnDef="invoiceDate">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Date</th>
+                  <td mat-cell *matCellDef="let invoice">
+                    {{ formatDate(invoice.invoiceDate) }}
+                  </td>
+                </ng-container>
+
+                <!-- From Name Column -->
+                <ng-container matColumnDef="fromName">
+                  <th mat-header-cell *matHeaderCellDef>From</th>
+                  <td mat-cell *matCellDef="let invoice">{{ invoice.fromName }}</td>
+                </ng-container>
+
+                <!-- To Name Column -->
+                <ng-container matColumnDef="toName">
+                  <th mat-header-cell *matHeaderCellDef>To</th>
+                  <td mat-cell *matCellDef="let invoice">{{ invoice.toName }}</td>
+                </ng-container>
+
+                <!-- Total Amount Column -->
+                <ng-container matColumnDef="totalAmount">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Total Amount</th>
+                  <td mat-cell *matCellDef="let invoice">
+                    ${{ invoice.totalAmount | number:'1.2-2' }}
+                  </td>
+                </ng-container>
+
+                <!-- Actions Column -->
+                <ng-container matColumnDef="actions">
+                  <th mat-header-cell *matHeaderCellDef>Actions</th>
+                  <td mat-cell *matCellDef="let invoice">
+                    <button mat-icon-button 
+                            color="primary" 
+                            (click)="viewInvoice(invoice)" 
+                            matTooltip="View Invoice">
+                      <mat-icon>visibility</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+              </table>
+
+              <!-- No Data Message -->
+              @if (dataSource.data.length === 0) {
+                <div class="no-data">
+                  <mat-icon>receipt</mat-icon>
+                  <h3>No invoices found</h3>
+                  @if (!searchTerm) {
+                    <p>Get started by creating your first invoice</p>
+                  } @else {
+                    <p>Try adjusting your search criteria</p>
+                  }
+                </div>
+              }
+
+              <!-- Paginator -->
+              @if (dataSource.data.length > 0) {
+                <mat-paginator 
+                  [pageSizeOptions]="[5, 10, 25, 50]" 
+                  showFirstLastButtons>
+                </mat-paginator>
+              }
+            </div>
+          }
+        </mat-card-content>
+      </mat-card>
+    </div>
